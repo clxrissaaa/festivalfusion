@@ -1,0 +1,245 @@
+/* === Global Styles === */
+body {
+  font-family: 'Lato', sans-serif;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  color: #333;
+  line-height: 1.7;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h5, .navbar-brand, .nav-link, .display-5 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+/* === Hero Section with Background Image === */
+header {
+  background-image: url('https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  padding: 120px 20px;
+  text-align: center;
+  position: relative;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+header > * {
+  position: relative;
+  z-index: 2;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+header p.lead {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* === Objective Alert Style === */
+.alert-info {
+  background: linear-gradient(135deg, #d4edff, #c1e3ff);
+  border: none;
+  border-left: 5px solid #0d6efd;
+  color: #004085;
+  font-size: 1.05rem;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* === Flip Cards === */
+.flip-card {
+  perspective: 1000px;
+  height: 450px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s;
+}
+
+.flip-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+  transform-style: preserve-3d;
+  border-radius: 12px;
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.flip-card-front {
+  background-color: #ffffff;
+  z-index: 2;
+}
+
+.flip-card-back {
+  /* Blurred background image */
+  background-color: transparent;
+
+  /* Ensure text is visible */
+  color: white;
+
+  transform: rotateY(180deg);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* Apply blur to the image on the back side */
+.flip-card-back .back-image {
+  width: 100%;
+  height: 60%;
+  object-fit: cover;
+  filter: blur(5px); /* Add blur effect */
+}
+
+/* Flip Animation */
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card img {
+  width: 100%;
+  height: 60%;
+  object-fit: cover;
+  border-bottom: 3px solid #f8d3e2;
+}
+
+.flip-card-body {
+  padding: 15px;
+  text-align: center;
+}
+
+.flip-card-body h5 {
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-size: 1.3rem;
+}
+
+.flip-card-body p {
+  color: #555;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.flip-card-back h5 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.flip-card-back p {
+  line-height: 1.7;
+  padding: 0 10px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* === Info Page Specific Styles === */
+.info-hero-section {
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.info-hero-section h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.info-hero-section p.lead {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+.info-festivals-section {
+  margin-top: 50px;
+}
+
+.info-festival-row {
+  margin-bottom: 50px;
+}
+
+/* Ensure images are consistent */
+.image-container {
+  width: 400px;
+  height: 400px;
+  overflow: hidden;
+  border: 3px solid #f8d3e2;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.image-container:hover img {
+  transform: scale(1.05);
+}
+
+/* === Footer === */
+footer {
+  background: linear-gradient(to right, #2c3e50, #1a2530);
+  color: #ecf0f1;
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 0.95rem;
+  margin-top: 50px;
+}
+
+footer a {
+  color: #a2d5f2;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+

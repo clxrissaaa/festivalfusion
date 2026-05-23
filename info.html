@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Makes layout scale on phones; key for responsiveness -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Festival Fusion — Insights & Trends</title>
+
+  <!-- Bootstrap CSS (framework for grid, navbar, accordion, modal) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!--  Google Fonts (Poppins for headings, Lato for body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+  <!--  External CSS split by breakpoint (meets “separate styles”/maintainability) -->
+  <link rel="stylesheet" href="desktop.css" media="screen and (min-width: 769px)">
+  <link rel="stylesheet" href="mobile.css"  media="screen and (max-width: 430px)">
+
+  <!--  Small page-specific tweaks (kept minimal; most styles live in external CSS) -->
+  <style>
+    .info-hero-section { color:#fff; }
+    .insights-wrap { background:#f1f3f5; border-radius:16px; padding:2rem 1rem; }
+
+    /*“Black” insight cards – visual emphasis & hover elevation */
+    .insight-card{
+      background:#000; color:#fff; border-radius:1rem; border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 6px 16px rgba(0,0,0,.25); transition:.2s; overflow:hidden;
+    }
+    .insight-card:hover{ transform:translateY(-3px); box-shadow:0 10px 22px rgba(0,0,0,.35); }
+    .insight-card .badge{ background: rgba(255,255,255,.2); color:#fff; }
+    .insight-card ul { margin-bottom:0; }
+    .icon-pill{ width:42px; height:42px; border-radius:999px; background:rgba(255,255,255,.15); display:grid; place-items:center; font-size:18px; }
+  </style>
+</head>
+<body>
+
+<!--  Sticky, responsive Bootstrap navbar (collapses to hamburger on mobile) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Main navigation">
+  <div class="container-fluid">
+    <!-- Brand / site title -->
+    <a class="navbar-brand" href="index.html" style="font-size:1.5rem;">Festival Fusion</a>
+
+    <!-- Mobile menu toggle button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+
+    <!-- Collapsible nav links (aligned right with ms-auto) -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mobile-menu">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="info.html">Festivals</a></li>
+        <li class="nav-item"><a class="nav-link" href="form.html">Share</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!--  Hero header: large background image + overlay for text readability -->
+<header class="text-center py-5 info-hero-section"
+  style="background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('https://images.pexels.com/photos/4862892/pexels-photo-4862892.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;">
+<!-- Background image:
+Title: "White Smoke on White Background"
+Photographer: Kaboompics.com
+Source: Pexels — https://www.pexels.com/photo/white-smoke-on-white-background-4862892/
+-->
+  <div class="container">
+    <h1 class="display-5 fw-bold">Interesting Insights & Future Trends</h1>
+    <p class="lead mb-0">Discover how festivals promote cultural understanding and adapt to the modern world.</p>
+  </div>
+</header>
+
+<main>
+  <!--  Insights section: filter + responsive card grid -->
+  <section class="container my-5">
+    <div class="insights-wrap">
+      <!--  Single dropdown filter (drives show/hide via JS; id=filterSelect) -->
+      <div class="row g-2 align-items-center mb-3">
+        <div class="col-auto">
+          <label for="filterSelect" class="form-label mb-0">Filter:</label>
+        </div>
+        <div class="col-auto">
+          <select id="filterSelect" class="form-select form-select-sm" style="max-width:240px;" aria-label="Filter insights by category">
+            <!-- “value” MUST match each card’s data-category for the JS filter to work -->
+            <option value="all">All</option>
+            <option value="culture">Cultural Understanding</option>
+            <option value="sustainability">Sustainability</option>
+            <option value="technology">Technology</option>
+            <option value="globalisation">Globalisation</option>
+            <option value="tourism">Tourism & Economy</option>
+            <option value="exchange">Cultural Exchange</option>
+          </select>
+        </div>
+      </div>
+
+      <!--  Cards grid (Bootstrap cols). Each column carries data-category for filtering-->
+      <div id="cardsGrid" class="row g-4">
+        <!-- 🎭 Example card – data-category="culture" so the filter can target it -->
+        <div class="col-12 col-md-6 col-lg-4" data-category="culture">
+          <div class="insight-card h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <!-- Emoji is a Unicode character; aria-hidden so screen readers skip decoration -->
+              <span class="icon-pill" aria-hidden="true">🎭</span>
+              <span class="badge text-wrap">Cultural Understanding</span>
+            </div>
+            <h5 class="fw-bold mb-2">Festivals build empathy</h5>
+            <ul class="small">
+              <li>Shared rituals help people appreciate differences</li>
+              <li>The quickest way in is sensory: food, music, language —and empathy follows.</li>
+              <li>Youth exchanges reduce stereotypes and discrimination</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 🌱 Sustainability -->
+        <div class="col-12 col-md-6 col-lg-4" data-category="sustainability">
+          <div class="insight-card h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="icon-pill" aria-hidden="true">🌱</span>
+              <span class="badge text-wrap">Sustainability</span>
+            </div>
+            <h5 class="fw-bold mb-2">Greener celebrations are trending</h5>
+            <ul class="small">
+              <li>Reusable cups & bamboo cutlery replace plastics</li>
+              <li>LED lanterns and solar stages cut energy use</li>
+              <li>Recycling stations boost recycling rates</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 📱 Technology -->
+        <div class="col-12 col-md-6 col-lg-4" data-category="technology">
+          <div class="insight-card h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="icon-pill" aria-hidden="true">📱</span>
+              <span class="badge text-wrap">Technology</span>
+            </div>
+            <h5 class="fw-bold mb-2">Tech makes festivals smarter</h5>
+            <ul class="small">
+              <li>QR maps reduce printed brochures</li>
+              <li>Cashless wristbands shorten queues</li>
+              <li>AR filters make traditions shareable</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 🌍 Globalisation -->
+        <div class="col-12 col-md-6 col-lg-4" data-category="globalisation">
+          <div class="insight-card h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="icon-pill" aria-hidden="true">🌍</span>
+              <span class="badge text-wrap">Globalisation</span>
+            </div>
+            <h5 class="fw-bold mb-2">Globalisation spreads traditions</h5>
+            <ul class="small">
+              <li>Diwali & CNY celebrated in major cities worldwide</li>
+              <li>Tourists learn etiquette before joining rituals</li>
+              <li>Diaspora communities keep practices alive</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 💸 Tourism & Economy -->
+        <div class="col-12 col-md-6 col-lg-4" data-category="tourism">
+          <div class="insight-card h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="icon-pill" aria-hidden="true">💸</span>
+              <span class="badge text-wrap">Tourism & Economy</span>
+            </div>
+            <h5 class="fw-bold mb-2">Tourism boosts local economies</h5>
+            <ul class="small">
+              <li>Pop-up markets support artisans</li>
+              <li>Home-stays create inclusive income</li>
+              <li>Night events extend visitor spending</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 🤝 Cultural Exchange -->
+        <div class="col-12 col-md-6 col-lg-4" data-category="exchange">
+          <div class="insight-card h-100 p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <span class="icon-pill" aria-hidden="true">🤝</span>
+              <span class="badge text-wrap">Cultural Exchange</span>
+            </div>
+            <h5 class="fw-bold mb-2">Exchange keeps culture dynamic</h5>
+            <ul class="small">
+              <li>Workshops let visitors try dances & crafts</li>
+              <li>Fusion performances attract teens</li>
+              <li>Story circles pass knowledge between generations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Bootstrap modal
+       – Used by “Did you know?” buttons (if present) via JS to show extra facts.
+       – Kept reusable so any card can populate it dynamically. -->
+  <div class="modal fade" id="factModal" tabindex="-1" aria-labelledby="factModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title" id="factModalLabel">Did You Know?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Nice!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--  Sustainability Q&A – interactive accordion + expand/collapse controls -->
+  <section class="container my-5" id="going-greener">
+    <div class="row mb-4">
+      <div class="col text-center">
+        <h2 class="fw-bold" style="color:#27ae60;">Why Are Festivals Going Greener?</h2>
+        <p class="text-muted">Exploring how celebrations can protect the planet without losing their magic.</p>
+      </div>
+    </div>
+
+    <!--  Usability controls (wired by script.js to open/close all panels) -->
+    <div class="d-flex gap-2 justify-content-end mb-2">
+      <button id="expandAll"   class="btn btn-outline-secondary btn-sm" type="button">Expand all</button>
+      <button id="collapseAll" class="btn btn-outline-secondary btn-sm" type="button">Collapse all</button>
+    </div>
+
+    <!--Bootstrap accordion (each item collapses individually; grouped by id) -->
+    <div class="accordion" id="greenAccordion">
+      <!-- Q1 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            What does going greener mean for festivals?
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#greenAccordion">
+          <div class="accordion-body">
+            <p><strong>"Going greener"</strong> means making festivals more eco-friendly while preserving their cultural spirit and traditions.</p>
+            <ul>
+              <li>Replacing single-use plastics with biodegradable or reusable materials</li>
+              <li>Using solar or LED lighting instead of traditional bulbs</li>
+              <li>Encouraging public transport, cycling, or walking to venues</li>
+              <li>Reducing water waste and managing waste responsibly</li>
+            </ul>
+            <p><strong>Example:</strong> The Lantern Festival in Taiwan now uses biodegradable sky lanterns.</p>
+            <button type="button" class="btn btn-outline-success mt-3" data-bs-toggle="modal" data-bs-target="#didYouKnowQ1">🌱 Did You Know?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q1 Modal (question-specific, not the shared one) -->
+      <div class="modal fade" id="didYouKnowQ1" tabindex="-1" aria-labelledby="didYouKnowQ1Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+              <h5 class="modal-title" id="didYouKnowQ1Label">🌱 Did You Know?</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              Switching to eco-friendly materials not only reduces waste but also supports local green businesses. For example, biodegradable festival cups can be made from sugarcane fiber.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-success" data-bs-dismiss="modal">Got it!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="accordion-item" style="font-family:'Lato',sans-serif;">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"
+                  style="font-family:'Poppins',sans-serif;">
+            Why is it important for festivals to be sustainable?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#greenAccordion">
+          <div class="accordion-body">
+            Sustainable festivals help protect the environment while keeping cultural traditions alive for future generations.
+            <ul>
+              <li><strong>Protect ecosystems</strong> – reduce litter, water pollution, and harm to wildlife</li>
+              <li><strong>Lower carbon footprint</strong> – use renewable energy and eco-friendly transport options</li>
+              <li><strong>Preserve traditions</strong> – ensure celebrations can continue without damaging resources</li>
+              <li><strong>Set a positive example</strong> – inspire communities and future events to adopt greener habits</li>
+            </ul>
+            <p><strong>Example:</strong> Songkran in Thailand has introduced water-saving measures and post-festival clean-up drives.</p>
+            <button type="button" class="btn btn-outline-success mt-3" data-bs-toggle="modal" data-bs-target="#didYouKnowQ2">🌍 Did You Know?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 Modal -->
+      <div class="modal fade" id="didYouKnowQ2" tabindex="-1" aria-labelledby="didYouKnowQ2Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+              <h5 class="modal-title" id="didYouKnowQ2Label">🌍 Did You Know?</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              The average festival attendee can generate over 2.8kg of waste per day. Strong waste reduction policies prevent millions of tonnes from reaching landfills annually.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-success" data-bs-dismiss="modal">Got it!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+            How are festivals becoming more eco-friendly?
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#greenAccordion">
+          <div class="accordion-body">
+            <ul>
+              <li><strong>Sustainable materials</strong> — bamboo cutlery, cloth banners, biodegradable cups</li>
+              <li><strong>Renewable energy</strong> — solar/wind power for stages and lights</li>
+              <li><strong>Minimised waste</strong> — recycling stations, compost bins, digital tickets</li>
+              <li><strong>Eco-conscious travel</strong> — public transport, cycling, shuttle buses</li>
+              <li><strong>Water/energy savings</strong> — efficient systems and LED lighting</li>
+            </ul>
+            <p><strong>Example:</strong> Tomorrowland in Belgium uses renewable energy and reusable cup systems with extensive waste sorting.</p>
+            <button type="button" class="btn btn-outline-success mt-3" data-bs-toggle="modal" data-bs-target="#didYouKnowQ3">🌱 Did You Know?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 Modal -->
+      <div class="modal fade" id="didYouKnowQ3" tabindex="-1" aria-labelledby="didYouKnowQ3Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+              <h5 class="modal-title" id="didYouKnowQ3Label">🌱 Did You Know?</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              Many major festivals have reduced single-use plastics by over 90% using reusable cup deposit schemes.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-success" data-bs-dismiss="modal">Got it!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+            Which festivals are leading the way to sustainability?
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#greenAccordion">
+          <div class="accordion-body">
+            <ul>
+              <li><strong>Tomorrowland (Belgium)</strong> — renewable energy, reusable cups, waste sorting</li>
+              <li><strong>Glastonbury (UK)</strong> — bans single-use plastics, refill points, eco-camping</li>
+              <li><strong>Pingxi Lantern Festival (Taiwan)</strong> — biodegradable sky lanterns</li>
+              <li><strong>Diwali</strong> — “Green Diwali” with LED lamps and natural colours</li>
+            </ul>
+            <button type="button" class="btn btn-outline-success mt-3" data-bs-toggle="modal" data-bs-target="#didYouKnowQ4">🌍 Did You Know?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 Modal -->
+      <div class="modal fade" id="didYouKnowQ4" tabindex="-1" aria-labelledby="didYouKnowQ4Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+              <h5 class="modal-title" id="didYouKnowQ4Label">🌍 Did You Know?</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              Glastonbury operates one of the largest on-site composting efforts; over 60% of its waste is recycled or composted.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-success" data-bs-dismiss="modal">Got it!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--  Footer  -->
+<footer class="bg-dark text-white text-center py-4">
+  &copy; 2025 Festival Fusion | Celebrating Global Culture
+</footer>
+
+<!-- JS at end so HTML loads first (better performance) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>

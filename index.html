@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festival Fusion - Home</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap JS and Popper.js (for navbar collaspe and other components) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Google Fonts (custom typography for better design)-->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Responsive CSS (seperating desktop and mobile style)-->
+  <link rel="stylesheet" href="desktop.css" media="screen and (min-width: 769px)">
+  <link rel="stylesheet" href="mobile.css" media="screen and (max-width: 430px)">
+</head>
+<body>
+
+<!-- responsive navbar usinwg bootstrap classes-->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#" style="font-size: 1.5rem;">Festival Fusion</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto mobile-menu">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="info.html">Festivals</a></li>
+        <li class="nav-item"><a class="nav-link" href="form.html">Share</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!--  Hero Header -->
+<header class="text-center py-5" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); background-size: cover; background-position: center; color: white;">
+  <div class="container">
+    <h1 class="display-4">Explore Global Culture Through Festivals</h1>
+    <p class="lead">Celebrate traditions, diversity, and joy from all around the world.</p>
+  </div>
+</header>
+
+<!--  Objective Section -->
+<section class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="alert alert-info text-center" role="alert">
+        <strong>Our Objective:</strong><br>
+        We want to inspire individuals aged 16 and above to explore the world's diverse cultural festivals!
+        In today’s globalized society, many teens spend hours on their phones but rarely take time to discover traditions outside their own.
+        This site aims to spark curiosity, appreciation, and cultural understanding through vibrant and iconic celebrations.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  Featured Festivals - Flip Cards -->
+<div class="container my-5">
+  <h2 class="text-center mb-5">Featured Festivals</h2>
+  <div class="row g-4">
+
+    <!-- Holi card -->
+    <div class="col-md-6 col-lg-4">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assetss/holi.jpg" alt="Holi Festival">
+            <div class="flip-card-body">
+              <h5>Holi</h5>
+              <p>Dive into a splash of colours and joy!</p>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <img src="assetss/holi.jpg" alt="Holi Festival (Blurred)" class="back-image">
+            <div class="flip-card-body">
+              <h5>More About Holi</h5>
+          <p>Holi is known as the festivals of colours, is a vibrant and joyful Hindu celebration of spring and the victory of good over evil, where people gather to throw coloured powders, splash water, dance and share festive treats.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+<!-- Holi festival crowd throwing colors:
+Source: Pinterest — Pin ID 206250857931376239 (Holi Festival image)
+URL: https://www.pinterest.com/pin/206250857931376239/
+-->
+
+
+    <!-- Tomorrowland card-->
+    <div class="col-md-6 col-lg-4">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assetss/tmrland.jpg" alt="Tomorrowland">
+            <div class="flip-card-body">
+              <h5>Tomorrowland</h5>
+            <p>Step into the ultimate music wonderland!</p>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <img src="assetss/tmrland.jpg" alt="Tomorrowland (Blurred)" class="back-image">
+            <div class="flip-card-body">
+              <h5>More About Tomorrowland</h5>
+              <p>Held in Belgium, Tomorrowland unites fans from over 200 countries in a massive global electronic music celebration. It is famous for it's stunning themed stages, top DJs and global audience, celebrating unity through music.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tomorrowland festival crowd image:
+Source: Pinterest — Pin ID 70437488552539 (titled “Хочу в Tomorrowland!!!❤️А вы любите DJ?” by user AAM)
+URL: https://www.pinterest.com/pin/70437488552539/
+-->
+
+
+    <!-- Diwali card -->
+    <div class="col-md-6 col-lg-4">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assetss/diwali.jpg" alt="Diwali">
+            <div class="flip-card-body">
+              <h5>Diwali</h5>
+              <p>Where every light tells a story of hope!</p>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <img src="assetss/diwali.jpg" alt="Diwali (Blurred)" class="back-image">
+            <div class="flip-card-body">
+              <h5>More About Diwali</h5>
+              <p>Diwali is a  Hindu celebration symbolizing the victory of light over darkness. People light diyas, enjoy sweets and fireworks. It's a time for family gatherings, prayers and sharing joy with the community.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Diwali candle and flowers image:
+Photo by Leeloo The First via Pexels
+Link: https://www.pexels.com/photo/a-lit-candle-surrounded-by-flowers-5428826/-->
+
+
+    <!-- Lantern Festival card -->
+    <div class="col-md-6 col-lg-4">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assetss/lanternfestival.jpg" alt="Lantern Festival">
+            <div class="flip-card-body">
+              <h5>Lantern Festival</h5>
+              <p>Watch the sky come alive with dreams!</p>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <img src="assetss/lanternfestival.jpg" alt="Lantern Festival (Blurred)" class="back-image">
+            <div class="flip-card-body">
+              <h5>More About Lantern Festival</h5>
+      <p>It marks the first full moon of the Lunar New Year and symbolises unity,hope and new beginnings. People light and release lanterns into the sky, enjoy traditional foods like sweet rice balls and take part in cultural activities such as solving lantern riddles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+<!-- Lantern Festival sky lantern release:
+Photo by Abby Kihano via Pexels
+Link: https://www.pexels.com/photo/photo-of-sky-lanterns-711420/
+-->
+
+    <!-- Songkran card-->
+    <div class="col-md-6 col-lg-4">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assetss/songkran.jpg" alt="Songkran">
+            <div class="flip-card-body">
+              <h5>Songkran</h5>
+              <p>Soak up the joy of Songkran!</p>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <img src="assetss/songkran.jpg" alt="Songkran (Blurred)" class="back-image">
+            <div class="flip-card-body">
+              <h5>More About Songkran</h5>
+              <p>Songkran is Thailand's traditional New Year festival, celebrated with massive water fights that symbolise washing away bad luck. It also includes temple visits, family gatherings and cultural rituals for a fresh start to the year.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- Songkran Festival (Thailand water fight) image:
+Photo by Prayitno via Flickr
+URL: https://www.flickr.com/photos/prayitnophotography/8662820643
+-->
+
+
+
+    <!-- Chinese New Year card-->
+    <div class="col-md-6 col-lg-4">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="assetss/firework.jpg" alt="Fireworks">
+            <div class="flip-card-body">
+              <h5>Chinese New Year </h5>
+              <p>Usher in the new year, the Chinese way!</p>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <img src="assetss/firework.jpg" alt="Fireworks (Blurred)" class="back-image">
+            <div class="flip-card-body">
+              <h5>More About Chinese New Year</h5>
+              <p>It is a vibrant celebration marking the start of the lunar calendar, filled with traditions for luck, prosperity and family reunion. Festivities include lion dances, fireworks, red decorations and giving red envelopes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fireworks display:
+Photo by Mihis Alex via Pexels
+Link: https://www.pexels.com/photo/fireworks-display-714912/
+-->
+
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-4">
+  &copy; 2025 Festival Fusion | Celebrating Global Culture | 
+</footer>
+
+</body>
+</html>

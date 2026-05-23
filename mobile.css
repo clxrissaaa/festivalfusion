@@ -1,0 +1,206 @@
+/* === Base Reset & Typography (mobile only) === */
+* { -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Lato', sans-serif;                  /* Body font */
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h5, .navbar-brand, .nav-link, .display-5 {
+  font-family: 'Poppins', sans-serif;               /* Heading/brand font */
+  font-weight: 700;
+}
+
+h1 { font-size: 2rem; }                             /* Compact mobile headings */
+h2 { font-size: 1.8rem; }
+h5 { font-size: 1.1rem; }
+
+/* Keep normal text compact but let .lead stay readable */
+p, .text-muted { font-size: 14px; margin-bottom: 12px; }
+.lead { font-size: 16px; }
+
+/* === Navbar: compact + visible hamburger === */
+.navbar { padding: 0.8rem 1rem; }
+
+.navbar-brand { font-size: 1.3rem; }
+
+/* Remove default border and bg on toggler */
+.navbar-toggler { border: none; background: transparent; }
+
+/* Force a white hamburger (works regardless of .navbar-dark) */
+.navbar-toggler-icon {
+  width: 1.5em; height: 1.5em;
+  transition: transform 0.3s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Rotate icon when menu is open for a clear cue */
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon { transform: rotate(90deg); }
+
+.navbar-collapse { text-align: center; margin-top: 5px; }
+
+.nav-link {
+  color: #fff;                                       /* White links on dark header images */
+  font-size: 1rem;
+  text-align: center;
+  margin: 0.3rem 0;
+}
+.nav-link:hover { color: #0d6efd; }
+
+/* === Hero (header) and info hero === */
+header,
+.info-hero-section {
+  padding: 80px 15px;
+  text-align: center;
+}
+
+header h1,
+.info-hero-section h1 { font-size: 2rem; margin-bottom: 0.8rem; }
+header p.lead,
+.info-hero-section p.lead { font-size: 1rem; max-width: 100%; }
+
+/* === Objective / Alerts (be aware: global .alert-info override) === */
+.alert-info {
+  font-size: 0.95rem;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* === Info.html – images & layout === */
+.image-container {
+  width: 100%;
+  max-width: 300px;                                  /* Keep square visuals compact */
+  height: 300px;
+  margin: 20px auto;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #f8d3e2;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.image-container img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.image-container:hover img { transform: scale(1.03); }
+
+/* Stack content vertically (if you used only col-lg-6) */
+.info-festival-row .col-lg-6 {
+  width: 100%;
+  flex: 0 0 100%;
+  padding: 15px 10px;
+}
+.info-festival-row .text-center { text-align: center; }
+.info-festival-row { margin-bottom: 30px; }
+
+/* === Featured Festivals (grid of flip cards) === */
+.featured-festivals { margin-top: 50px; }
+.featured-festivals .row.g-4 { display: flex; flex-wrap: wrap; }
+
+/* Two-up grid on small phones; change to 100% if you prefer single column */
+.featured-festivals .col-lg-4 {
+  width: 50%;
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 10px;
+}
+
+/* === Flip Cards (index.html) === */
+.flip-card {
+  perspective: 1000px;
+  height: 300px;                                      /* Mobile-fixed height */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+  cursor: pointer;                                     /* Tap affordance */
+}
+.flip-card:active { transform: translateY(-3px); }     /* Tap feedback */
+.flip-card:hover {                                     /* Might not trigger on touch devices */
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+  transform-style: preserve-3d;
+  border-radius: 12px;
+}
+
+/* Safari/iOS: ensure backsides stay hidden properly */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%; height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;                /* Safari fix */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.flip-card-front {
+  background-color: #fff;
+  z-index: 2;
+}
+
+.flip-card-back {
+  background: transparent;
+  color: #fff;                                         /* Readable on blurred bg */
+  transform: rotateY(180deg);
+  padding: 25px;
+  display: flex; flex-direction: column; justify-content: center;
+  text-align: center; font-size: 1rem;
+}
+
+.flip-card img {
+  width: 100%; height: 60%;
+  object-fit: cover;
+  border-bottom: 3px solid #f8d3e2;
+}
+
+/* Optional blurred image on the back face */
+.flip-card-back .back-image {
+  width: 100%; height: 60%;
+  object-fit: cover;
+  filter: blur(5px);
+}
+
+.flip-card-body { padding: 15px; text-align: center; }
+.flip-card-body h5 { color: #2c3e50; margin-bottom: 8px; font-size: 1.2rem; }
+.flip-card-body p { color: #555; font-size: 0.95rem; margin: 0; }
+
+.flip-card-back h5 {
+  font-size: 1.4rem; margin-bottom: 12px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.flip-card-back p {
+  line-height: 1.7; padding: 0 10px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Trigger flip when JS adds .flipped to the card */
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+
+/* === Form (form.html) === */
+.card { border-radius: 10px; margin-top: 20px; }
+.card-body { padding: 20px; }
+
+.form-control-lg { font-size: 1rem; padding: 10px; }
+.form-control:focus { box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.2); }
+
+.btn-lg { font-size: 1rem; padding: 10px; }
+
+/* === Footer === */
+footer { font-size: 0.9rem; padding: 15px 10px; }
+footer a { font-size: 0.95rem; }
+
+/* === Reduce motion accessibility === */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

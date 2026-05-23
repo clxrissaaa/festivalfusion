@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Festival Feedback</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- My responsive styles  -->
+  <link rel="stylesheet" href="desktop.css" media="screen and (min-width: 769px)">
+  <link rel="stylesheet" href="mobile.css"  media="screen and (max-width: 768px)">
+</head>
+
+<body class="bg-light">
+  <!-- Responsive navbar using Bootstrap classes -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html" style="font-size: 1.5rem;">Festival Fusion</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mobile-menu">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="info.html">Festivals</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="form.html">Share</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1 class="mb-3">Festival Feedback</h1>
+    <p class="text-muted mb-4">Tell us what festival you’re into and how we can make the experience better.</p>
+
+    <!-- Alert region for overall success/error messages (announced by screen readers) -->
+    <div id="formStatus" class="alert d-none" role="alert" aria-live="assertive"></div>
+
+    <!-- We use needs-validation + novalidate so custom JS can drive feedback -->
+    <form id="festivalForm" class="needs-validation" novalidate aria-describedby="formHelp" method="post" action="#">
+      <!-- Hidden helper text so assistive technology understands validation behavior -->
+      <p id="formHelp" class="visually-hidden">
+        All fields marked required must be filled. Errors will be announced after each field.
+      </p>
+
+      <!-- Name (required helper + invalid-feedback for inline guidance) -->
+      <div class="mb-3">
+        <label for="fullName" class="form-label">Full name <span class="text-danger">*</span></label>
+        <input
+          type="text"
+          class="form-control"
+          id="fullName"
+          name="fullName"
+          placeholder="e.g., Clarissa Choo"
+          required
+          minlength="3"
+          autocomplete="name"
+          aria-describedby="nameHelp nameError"
+        />
+        <div id="nameHelp" class="form-text">At least 3 characters, letters and spaces only.</div>
+        <div id="nameError" class="invalid-feedback">Please enter a valid name (letters and spaces only).</div>
+      </div>
+
+      <!-- Email (required native type=email validation) -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+          autocomplete="email"
+          aria-describedby="emailError"
+        />
+        <div id="emailError" class="invalid-feedback">Enter a valid email (e.g., name@domain.com).</div>
+      </div>
+
+      <!-- Country (required select with disabled placeholder) -->
+      <div class="mb-3">
+        <label for="country" class="form-label">Country/Region <span class="text-danger">*</span></label>
+        <select
+          id="country"
+          name="country"
+          class="form-select"
+          required
+          autocomplete="country-name"
+          aria-describedby="countryError"
+        >
+          <option value="" selected disabled>Choose...</option>
+          <option>Singapore</option>
+          <option>Malaysia</option>
+          <option>India</option>
+          <option>Thailand</option>
+          <option>China</option>
+          <option>Other</option>
+        </select>
+        <div id="countryError" class="invalid-feedback">Please select your country/region.</div>
+      </div>
+
+      <!-- Festival (required radio group) -->
+      <fieldset class="mb-3" aria-describedby="festivalError">
+        <legend class="form-label mb-2">Festival you’re most interested in <span class="text-danger">*</span></legend>
+
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="festival" id="festHoli" value="Holi" required>
+          <label class="form-check-label" for="festHoli">Holi</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="festival" id="festDiwali" value="Diwali">
+          <label class="form-check-label" for="festDiwali">Diwali</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="festival" id="festLantern" value="Lantern Festival">
+          <label class="form-check-label" for="festLantern">Lantern Festival</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="festival" id="festSongkran" value="Songkran">
+          <label class="form-check-label" for="festSongkran">Songkran</label>
+        </div>
+
+        <!-- Radio + small text field for custom entry -->
+        <div class="form-check d-flex align-items-center gap-2 mt-1">
+          <input class="form-check-input" type="radio" name="festival" id="festOther" value="Other">
+          <label class="form-check-label me-2" for="festOther">Other:</label>
+          <input type="text" class="form-control form-control-sm" id="festivalOther" placeholder="Please specify" aria-describedby="festivalError" disabled>
+        </div>
+
+        <!-- Error container for the group -->
+        <div id="festivalError" class="invalid-feedback d-block" aria-live="polite"></div>
+      </fieldset>
+
+      <!-- Date (required; JS ensures today or later) -->
+      <div class="mb-3">
+        <label for="visitDate" class="form-label">Planned visit date <span class="text-danger">*</span></label>
+        <input type="date" id="visitDate" name="visitDate" class="form-control" required aria-describedby="dateError">
+        <div id="dateError" class="invalid-feedback">Choose a valid date (today or in the future).</div>
+      </div>
+
+      <!-- Range slider (live preview on the right via JS) -->
+      <div class="mb-3">
+        <label for="budget" class="form-label">Estimated budget (SGD)</label>
+        <input type="range" id="budget" name="budget" class="form-range" min="0" max="1000" step="50" value="300" aria-describedby="budgetValue budgetHelp">
+        <div class="d-flex justify-content-between">
+          <small id="budgetHelp" class="text-muted">Drag to set your rough budget.</small>
+          <strong id="budgetValue" aria-live="polite">SGD 300</strong>
+        </div>
+      </div>
+
+      <!-- Textarea (character counter + reserved space for inline error) -->
+      <div class="mb-3">
+        <label for="message" class="form-label">What would make this festival amazing for you?</label>
+        <textarea
+          id="message"
+          name="message"
+          class="form-control"
+          rows="4"
+          maxlength="240"
+          placeholder="Share ideas about performances, food, safety, accessibility, etc."
+          aria-describedby="msgCounter msgError"
+        ></textarea>
+        <div class="d-flex justify-content-between">
+          <div id="msgError" class="invalid-feedback d-block" aria-live="polite"></div>
+          <div id="msgCounter" class="counter text-muted" aria-live="polite">0 / 240</div>
+        </div>
+      </div>
+
+      <!-- Terms (required checkbox) -->
+      <div class="mb-4 form-check">
+        <input class="form-check-input" type="checkbox" id="agree" required aria-describedby="agreeError">
+        <label class="form-check-label" for="agree">I agree to be contacted about festival updates.</label>
+        <div id="agreeError" class="invalid-feedback">You must agree before submitting.</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <button type="reset" class="btn btn-outline-secondary">Reset</button>
+        
+      </div>
+    </form>
+  </main>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
